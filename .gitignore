@@ -20,3 +20,6 @@ wordpress/CREDENCIALES-LOCAL.txt
 
 # capturas de revisión automática
 .playwright-mcp/
+
+# Material de diseño con foto y datos del cliente (no va al repositorio público)
+diseno/
