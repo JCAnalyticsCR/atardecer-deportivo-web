@@ -20,3 +20,28 @@ if (cinta && 'IntersectionObserver' in window) {
 	}, { rootMargin: '50%' });
 	io.observe(cinta);
 }
+
+// Modo navideño: copos también en los bloques oscuros, siempre detrás del texto y nunca sobre las fotos.
+// Cada capa se anima solo mientras se ve; con "reducir movimiento" el CSS la deja quieta.
+if (document.body.classList.contains('is-navidad')) {
+	const capas = [...document.querySelectorAll('.site-header > .nieve')];
+	const oscuros = '.section--dark, .section--dark .card__body, .hero__box, .opinion, .cta, .site-footer, .archive-head, .baul';
+	const sola = '.card__body, .hero__box, .opinion';
+	document.querySelectorAll(oscuros).forEach((el) => {
+		const capa = document.createElement('div');
+		capa.className = 'nieve' + (el.matches(sola) ? ' nieve--sola' : '');
+		capa.setAttribute('aria-hidden', 'true');
+		if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+		el.style.isolation = 'isolate';
+		el.prepend(capa);
+		capas.push(capa);
+	});
+	if ('IntersectionObserver' in window) {
+		const io = new IntersectionObserver((entries) => {
+			entries.forEach((e) => e.target.classList.toggle('is-on', e.isIntersecting));
+		});
+		capas.forEach((c) => io.observe(c));
+	} else {
+		capas.forEach((c) => c.classList.add('is-on'));
+	}
+}
