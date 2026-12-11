@@ -11,6 +11,7 @@
 <a class="skip-link screen-reader-text" href="#contenido">Saltar al contenido</a>
 <div class="site">
 <header class="site-header">
+	<?php if ( ad_navidad() ) : ?><div class="nieve" aria-hidden="true"></div><?php endif; ?>
 	<div class="topbar">
 		<span class="topbar__date"><?php echo ad_today(); ?></span>
 		<div class="topbar__links">

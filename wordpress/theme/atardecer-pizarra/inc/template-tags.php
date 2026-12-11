@@ -238,3 +238,19 @@ function ad_official_sponsor() {
 		$img
 	);
 }
+
+/** Modo navideño activo: el interruptor de Personalizar y la fecha (1 dic – 6 ene, hora de Costa Rica). */
+function ad_navidad() {
+	if ( ! ad_opt( 'navidad' ) ) {
+		return false;
+	}
+	$md = (int) wp_date( 'nd' );
+	return $md >= 1201 || $md <= 106;
+}
+
+add_filter( 'body_class', function ( $classes ) {
+	if ( ad_navidad() ) {
+		$classes[] = 'is-navidad';
+	}
+	return $classes;
+} );

@@ -1,7 +1,7 @@
 /*
 Theme Name: Atardecer Pizarra
 Description: Tema a la medida para Atardecer Deportivo — dirección "Pizarra · táctica nocturna".
-Version: 1.4.6
+Version: 1.4.8
 Requires at least: 7.0
 Requires PHP: 8.3
 Text Domain: atardecer
@@ -306,6 +306,19 @@ a.sponsor:hover { color: var(--noche); border-bottom-color: var(--lima); }
 .wpcf7-not-valid-tip { font-size: 13px; color: #B91C1C; text-transform: none; letter-spacing: 0; }
 .wpcf7 form .wpcf7-response-output { margin: 0; padding: 12px 14px; border: 2px solid var(--turquesa); font-size: 14px; }
 
+/* ---------- Temporada navideña (Personalizar → Modo navideño, 1 dic – 6 ene) ---------- */
+/* Nieve: dos capas de copos detrás del contenido de la cabecera; solo transform, sin JS */
+.is-navidad .site-header { position: relative; isolation: isolate; z-index: 50; } /* z-index: el menú ☰ sigue por encima de la portada */
+.nieve { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.nieve::before, .nieve::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; will-change: transform; }
+.nieve::before { top: -160px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Cg fill='white' stroke='white' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath transform='translate%2834 26%29 scale%281%29' d='M0-6V6M-5.2-3L5.2 3M-5.2 3L5.2-3'/%3E%3Cpath transform='translate%28168 84%29 scale%280.7%29' d='M0-6V6M-5.2-3L5.2 3M-5.2 3L5.2-3'/%3E%3Ccircle cx='104' cy='128' r='1.6'/%3E%3Cpath transform='translate%28212 138%29 scale%280.55%29' d='M0-6V6M-5.2-3L5.2 3M-5.2 3L5.2-3'/%3E%3Ccircle cx='70' cy='72' r='1.2'/%3E%3Ccircle cx='196' cy='22' r='1.1'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 240px 160px; opacity: .42; animation: nieve-1 13s linear infinite; }
+.nieve::after { top: -220px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='330' height='220'%3E%3Cg fill='white' stroke='white' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath transform='translate%2860 40%29 scale%280.55%29' d='M0-6V6M-5.2-3L5.2 3M-5.2 3L5.2-3'/%3E%3Ccircle cx='250' cy='60' r='1.3'/%3E%3Cpath transform='translate%28150 150%29 scale%280.8%29' d='M0-6V6M-5.2-3L5.2 3M-5.2 3L5.2-3'/%3E%3Ccircle cx='300' cy='180' r='1'/%3E%3Ccircle cx='20' cy='190' r='1.4'/%3E%3Cpath transform='translate%28270 118%29 scale%280.45%29' d='M0-6V6M-5.2-3L5.2 3M-5.2 3L5.2-3'/%3E%3C/g%3E%3C/svg%3E") 40px 0 / 330px 220px; opacity: .24; animation: nieve-2 21s linear infinite; }
+@keyframes nieve-1 { to { transform: translateY(160px); } }
+@keyframes nieve-2 { to { transform: translateY(220px); } }
+/* Arbolito parado sobre la línea superior de una de cada tres tarjetas */
+.is-navidad .card:nth-child(3n+2) { position: relative; }
+.is-navidad .card:nth-child(3n+2)::before { content: ""; position: absolute; right: 16px; top: -25px; width: 18px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='22' viewBox='0 0 18 22'%3E%3Cpath d='M9 .6l.9 1.8 2 .3-1.45 1.4.35 2L9 5.15 7.2 6.1l.35-2L6.1 2.7l2-.3z' fill='%239BE15D'/%3E%3Cpath d='M9 5l4.6 5.4h-2.2l4 4.8h-2.3l4.1 4.6H.8l4.1-4.6H2.6l4-4.8H4.4z' fill='%2314A38F'/%3E%3Crect x='8' y='19.6' width='2' height='2.4' fill='%230B1026' opacity='.55'/%3E%3Ccircle cx='7' cy='13' r='.9' fill='%239BE15D'/%3E%3Ccircle cx='11.4' cy='16.6' r='.9' fill='%239BE15D'/%3E%3C/svg%3E") center / contain no-repeat; pointer-events: none; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1320px) {
 	.main-nav ul { gap: 16px; letter-spacing: .06em; }
@@ -369,6 +382,7 @@ a.sponsor:hover { color: var(--noche); border-bottom-color: var(--lima); }
 	.section-head h2 { font-size: 28px; }
 	.section-head__line { display: none; }
 	.grid-4 { grid-template-columns: 1fr; gap: 12px; }
+	.is-navidad .grid-4 .card:nth-child(3n+2)::before { display: none; } /* el hueco de 12px no le da espacio al arbolito */
 	/* listas compactas: la primera nota grande, el resto en fila con miniatura (como una app de noticias) */
 	.grid-4 .card + .card { display: grid; grid-template-columns: 116px 1fr; }
 	.grid-4 .card + .card .card__img { aspect-ratio: auto; min-height: 100%; clip-path: none; }
@@ -401,6 +415,7 @@ a.sponsor:hover { color: var(--noche); border-bottom-color: var(--lima); }
 
 @media (prefers-reduced-motion: reduce) {
 	.ticker__items { animation: none; }
+	.nieve::before, .nieve::after { animation: none; }
 	/* sin movimiento: la cinta se recorre a mano y la copia duplicada sobra */
 	.sponsors__marquee { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-mask-image: none; mask-image: none; padding-inline: var(--gutter); }
 	.sponsors__track { animation: none; }

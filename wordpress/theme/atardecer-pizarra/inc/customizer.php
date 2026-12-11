@@ -16,6 +16,7 @@ function ad_opt( $key ) {
 		'instagram'      => '',
 		'cta_url'        => '',
 		'intro_on'       => true,
+		'navidad'        => false,
 		'intro_video'    => 0,
 		'official'       => 0,
 		'official_logo'  => 0,
@@ -68,6 +69,15 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp ) {
 		'section'     => 'ad_sitio',
 		'mime_type'   => 'image',
 	) ) );
+
+	// Temporada navideña: nieve suave en la cabecera y arbolitos en algunas noticias (solo del 1 dic al 6 ene)
+	$wp->add_setting( 'ad_navidad', array( 'default' => false, 'sanitize_callback' => 'rest_sanitize_boolean' ) );
+	$wp->add_control( 'ad_navidad', array(
+		'label'       => 'Modo navideño',
+		'description' => 'Nieve suave en la cabecera y arbolitos en algunas noticias. Solo se ve del 1 de diciembre al 6 de enero; después se apaga solo.',
+		'section'     => 'ad_sitio',
+		'type'        => 'checkbox',
+	) );
 
 	// Video de entrada: pantalla completa al abrir el sitio, una vez por visita
 	$wp->add_setting( 'ad_intro_on', array( 'default' => true, 'sanitize_callback' => 'rest_sanitize_boolean' ) );
