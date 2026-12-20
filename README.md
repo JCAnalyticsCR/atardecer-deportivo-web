@@ -2,6 +2,8 @@
 
 Propuestas de diseño frontend para el nuevo sitio de Atardecer Deportivo.
 
+Para sincronizar el diseño público con WordPress, consultá la [guía del plugin Atardecer Estilos](wordpress/plugins/atardecer-estilos/README.md).
+
 ## Archivos
 
 - `index.html` — portada estática Escarlata en GitHub Pages. Comparte CSS, scripts y recursos con `wordpress/theme/atardecer-pizarra/`. Las fotos, las noticias enlazadas y la búsqueda proceden del dominio público. La selección de titulares es fija.
