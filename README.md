@@ -4,8 +4,8 @@ Propuestas de diseño frontend para el nuevo sitio de Atardecer Deportivo.
 
 ## Archivos
 
-- `index.html` — la portada publicada: Pizarra ya armada como HTML normal (sin `support.js`), liviana en móvil.
-  Se genera con `scripts/hornear_portada.py` (instrucciones dentro); no se edita a mano.
+- `index.html` — portada estática Escarlata en GitHub Pages. Comparte CSS, scripts y recursos con `wordpress/theme/atardecer-pizarra/`. Las fotos, las noticias enlazadas y la búsqueda proceden del dominio público. La selección de titulares es fija.
+- `scripts/hornear_portada.py` genera la maqueta anterior de Pizarra. Usá otro archivo de salida para conservar Escarlata.
 - `Atardecer Deportivo - Pizarra.dc.html` — fuente editable de la dirección elegida (Pizarra · táctica nocturna).
 - `assets/video/` — video de entrada (24 fps constantes) y su póster.
 - `Atardecer Deportivo - 3 Ideas.dc.html` — las tres direcciones visuales exploradas.
