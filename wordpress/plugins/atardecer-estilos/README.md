@@ -7,7 +7,7 @@ El plugin sincroniza la hoja de estilos de GitHub Pages con el sitio público qu
 1. Guardá una copia de seguridad. Si ya pegaste una copia de Escarlata en **CSS adicional**, guardala aparte y quitá solo ese bloque duplicado. Los estilos personalizados posteriores tienen prioridad.
 2. [Descargá atardecer-estilos-1.0.0.zip](https://github.com/JCAnalyticsCR/atardecer-deportivo-web/releases/download/atardecer-estilos-v1.0.0/atardecer-estilos-1.0.0.zip). Usá el ZIP del plugin, no el código fuente completo del repositorio.
 3. En WordPress, abrí **Plugins → Añadir plugin → Subir plugin**, elegí el ZIP, instalalo y activalo. Mantené activo el tema `atardecer-pizarra`.
-4. Purgá la caché de página si existe. Abrí la portada en una ventana privada y comprobá la cabecera escarlata, el Baúl vino y el texto blanco de Anúnciese.
+4. Purgá la caché de página si existe. Abrí la portada en una ventana privada y comprobá que los colores coincidan con los de GitHub Pages.
 
 ## Cambios posteriores
 
